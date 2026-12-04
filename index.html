@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapix Tweaks — Download for Windows</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --panel: #15171c;
+      --panel-2: #1b1d24;
+      --line: #23262f;
+      --line-2: #2f3340;
+      --text: #eceef2;
+      --muted: #8f94a3;
+      --faint: #646a7a;
+      --accent: #4f8cff;
+      --accent-2: #3b77ea;
+      --accent-glow: rgba(79, 140, 255, 0.28);
+      --ok: #36b37e;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background:
+        radial-gradient(800px 420px at 50% -80px, rgba(79, 140, 255, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 36px 32px 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+      text-align: center;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: var(--panel-2);
+      border: 1px solid var(--line-2);
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(54, 179, 126, 0.6);
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 360px;
+      margin: 6px auto 0;
+    }
+    .dl-btn {
+      margin-top: 26px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 22px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 24px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dl-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(79, 140, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .dl-btn:active {
+      transform: translateY(0);
+    }
+    .dl-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .meta {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+    .features {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .feat {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .feat strong {
+      display: block;
+      color: var(--text);
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+    .hash-box {
+      margin-top: 18px;
+      padding: 10px 12px;
+      background: rgba(12, 13, 16, 0.6);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .hash-label {
+      font-size: 11px;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hash-val {
+      font: 11.5px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 310px;
+    }
+    .copy-btn {
+      flex: none;
+      background: var(--panel-2);
+      border: 1px solid var(--line-2);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: #262a35; }
+    @media (max-width: 460px) {
+      .card { padding: 28px 20px 22px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="logo"><img src="icon.png" alt="Chapix Tweaks"></div>
+      <div class="pill"><span class="dot"></span>v5.0.0 &middot; Windows 10 / 11 (64-bit)</div>
+      <h1>Chapix Tweaks</h1>
+      <p class="sub">Clean Windows &amp; Gaming Optimization Control Center. Local, fast, and fully reversible.</p>
+    </div>
+
+    <a class="dl-btn" href="https://github.com/ChapixFN/chapix-tweaks/releases/latest/download/Chapix-Tweaks-Setup.exe">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+      Download Installer (.exe)
+    </a>
+    <div class="meta">Chapix-Tweaks-Setup.exe &middot; 116 MB &middot; Free Installer</div>
+
+    <div class="features">
+      <div class="feat"><strong>Gaming</strong>Latency &amp; FPS</div>
+      <div class="feat"><strong>Reversible</strong>Full backups</div>
+      <div class="feat"><strong>Local</strong>No telemetry</div>
+    </div>
+
+    <div class="hash-box">
+      <div style="min-width:0">
+        <div class="hash-label">SHA-256</div>
+        <div class="hash-val" id="sha">00683764AC6C49A4B7FD5E0AC7ED3AB62D1738349CC18A8240DB5A49BC0222EF</div>
+      </div>
+      <button class="copy-btn" id="copy">Copy</button>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('copy').addEventListener('click', function () {
+      var btn = this;
+      navigator.clipboard.writeText(document.getElementById('sha').textContent).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
